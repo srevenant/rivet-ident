@@ -139,7 +139,7 @@ defmodule Rivet.Ident.User.Update do
          do: refresh(u, :emails)
   end
 
-  def update_email(x, y, _, _), do: bad_args("email")
+  def update_email(_, _, _, _), do: bad_args("email")
 
   ##############################################################################
   def update_data(:upsert, %{id, value}, %User{} = user, _) do
