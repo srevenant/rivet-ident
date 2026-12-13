@@ -54,11 +54,11 @@ defmodule Rivet.Ident.User.Code.Lib do
     now = DateTime.utc_now()
 
     from(c in User.Code, where: c.expires < ^now)
-    |> User.Code.delete_all()
+    |> User.Code.delete_many()
   end
 
   def clear_all_codes(for_user_id, type) do
     from(c in User.Code, where: c.user_id == ^for_user_id and c.type == ^type)
-    |> User.Code.delete_all()
+    |> User.Code.delete_many()
   end
 end

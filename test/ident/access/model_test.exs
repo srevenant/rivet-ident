@@ -8,7 +8,7 @@ defmodule Rivet.Ident.Test.Ident.Access.ModelTest do
   test "model tests" do
     %{role_id, user_id, domain: :global} = params = params_with_assocs(:ident_access)
     assert {:ok, %Access{}} = Access.create(params)
-    assert {1, nil} = Access.delete_all(user_id: user_id, role_id: role_id, domain: :global)
+    assert {1, nil} = Access.delete_all!(user_id: user_id, role_id: role_id, domain: :global)
   end
 
   test "coverage" do

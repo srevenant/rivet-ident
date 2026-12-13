@@ -177,7 +177,7 @@ defmodule Rivet.Ident.Factor.Lib do
     # drop any non-password factors; password factors are cleaned when they
     # are changed (to keep a history)
     from(f in Factor, where: f.expires_at < ^now and f.type != :password)
-    |> Factor.delete_all()
+    |> Factor.delete_many()
   end
 
   def all_not_expired!(%User{id: user_id}) do

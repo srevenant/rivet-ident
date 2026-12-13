@@ -101,7 +101,7 @@ defmodule Rivet.Ident.Access.Lib do
 
   # # # # # # # #
   def delete_all(user_id, and_more \\ []) when is_list(and_more) do
-    with {x, _} <- Access.delete_all([user_id: user_id] ++ and_more),
+    with {:ok, {x, _}} <- Access.delete_many([user_id: user_id] ++ and_more),
          do: clear_auth_cache(user_id, {:ok, x})
   end
 
